@@ -1,0 +1,518 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Raleway&display=swap");
+
+:root {
+  color-scheme: light dark;
+  color: rgba(0, 0, 0, 0.87);
+  background-color: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:host {
+  font-family: "Open Sans", sans-serif;
+}
+
+.header-sticky {
+  position: sticky;
+  top: 0; /* required for sticky to work */
+  z-index: 100000;
+  width: 100%;
+}
+.filter-text {
+  color: #3e0c0c;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-family: "Syne", sans-serif;
+  font-size: 80px;
+  font-weight: 300;
+  color: #3e0c0c;
+  letter-spacing: 1px;
+  text-align: center;
+  margin: 0px;
+  padding: 0px;
+}
+
+h4 {
+  color: #3e0c0c;
+}
+
+.hidden {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid #d9d9d9;
+  outline-offset: 3px;
+}
+
+#command-palette {
+  position: fixed;
+  inset: 0;
+}
+
+#backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45); /* transparent dark overlay */
+  backdrop-filter: blur(4px); /* blur effect */
+  z-index: 0;
+}
+
+.palette {
+  position: fixed; /* fixed so it floats above content */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* perfect center */
+  width: 75%; /* adjust width as needed */
+  height: auto;
+  min-height: 65%;
+  max-height: 75vh;
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: #fff;
+  box-sizing: border-box;
+  z-index: 1;
+  background-color: #f4c8c9;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+#search-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+#search-wrap {
+  position: relative;
+  flex: 2;
+}
+
+#search-wrap input {
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  font-size: 15px;
+  border: 1px solid #782e3a;
+}
+
+#search-wrap .icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #555;
+  pointer-events: none;
+}
+
+#search-btn {
+  flex: 1;
+  padding: 10px 20px;
+  font-size: 15px;
+  border: 1px solid #782e3a;
+  background: #782e3a;
+  color: #fff;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+#search-btn:focus,
+input:focus,
+select:focus {
+  outline: 2px solid #782e3a;
+}
+
+.suggestion-item.highlighted,
+.suggestion-item:hover {
+  background-color: #f0f0f0;
+}
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+/* line between suggestions */
+.suggestion-item:not(:last-child) {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.suggestion-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#suggestions-container {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: white;
+  z-index: 10000;
+}
+
+#suggestions-container.active {
+  display: block;
+}
+
+#filters-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 15px;
+}
+
+#cityFilter,
+#locationFilter,
+#gradeFilter {
+  flex: 1;
+  padding: 10px 20px;
+  font-size: 15px;
+  border: 1px solid #782e3a;
+  background: #782e3a;
+  color: #fff;
+  cursor: pointer;
+}
+
+#results-container {
+  background-color: white;
+  border-radius: 25px;
+  margin: 0 0 10px 0; /* small gap at bottom */
+  clip-path: inset(0 round 25px);
+}
+
+.results {
+  overscroll-behavior: contain;
+}
+
+.results-card {
+  margin: 0;
+}
+
+.results h3,
+.results p {
+  margin: 0;
+  color: #490c2b;
+  padding-left: 8px;
+  padding-right: 4px;
+}
+.results h3 a {
+  margin: 0;
+  color: #490c2b;
+  text-decoration: none;
+}
+.results a {
+  color: #490c2b;
+}
+
+.results h3 a:active {
+  text-decoration: underline;
+}
+
+.results h3 {
+  padding-top: 15px;
+  font-weight: 600;
+}
+
+.results p {
+  padding-bottom: 15px;
+}
+
+#assistant-btn {
+  position: fixed;
+  top: 30%; /* move it higher than 50% */
+  right: 12px;
+  width: 94px;
+  height: 112px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1000;
+  transform: translateY(-50%); /* keeps it centered relative to itself */
+}
+
+#assistant-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#assistant-bubble {
+  position: fixed;
+  bottom: 645px;
+  right: 130px;
+  padding: 10px 14px;
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: 0.2s ease;
+  pointer-events: none;
+  z-index: 100000;
+}
+
+#assistant-btn:hover + #assistant-bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#close-btn {
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #333;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.badge {
+  color: rgba(120, 46, 53, 0.7);
+  font-size: 16px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .palette {
+    width: 90%;
+    min-height: 95%;
+    max-width: 400px;
+    border-radius: 20px;
+    padding: 16px;
+    background-color: #f4c8c9; /* pink background */
+    overflow-y: auto; /* entire palette scrolls */
+  }
+
+  h1 {
+    white-space: nowrap;
+    font-size: 8vw; /* Scales with screen width */
+    line-height: 1.1;
+    text-align: center;
+    padding: 10px;
+  }
+
+  #search-container,
+  #filters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #search-btn,
+  #cityFilter,
+  #locationFilter,
+  #gradeFilter {
+    width: 100%;
+  }
+
+  #search-wrap input {
+    padding: 6px 8px 6px 28px;
+    font-size: 13px;
+  }
+
+  #search-btn {
+    /* padding: 6px 12px;
+    font-size: 13px;
+    min-width: unset; */
+    display: none;
+  }
+
+  #cityFilter,
+  #locationFilter,
+  #gradeFilter {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  #results-container {
+    background-color: white;
+    font-size: 13px;
+    border-radius: 20px;
+    margin-top: 10px;
+    max-height: unset; /* let the container grow naturally */
+    overflow-y: unset;
+  }
+
+  #results-container h4 {
+    margin-bottom: 5px;
+  }
+
+  /* the badge font size for mobile devides (page, action)*/
+  .badge {
+    font-size: 12px;
+  }
+
+  /* we want the search bar to be the same size as the search button */
+  #search-wrap,
+  #search-btn {
+    width: 100%;
+    flex: none;
+  }
+
+  #search-wrap input,
+  #search-btn {
+    box-sizing: border-box;
+  }
+
+  /* right align the X */
+  #close-btn {
+    position: absolute;
+    top: 1px;
+    right: 1px; /* match .palette padding exactly */
+  }
+
+  /* smaller text so that it is one line */
+  /* not needed for mobile */
+  #assistant-bubble {
+    display: none;
+    /* white-space: nowrap;  prevent wrapping */
+    /* font-size: clamp(11px, 2.5vw, 14px);  shrink on small screens */
+  }
+
+  #assistant-btn {
+    position: fixed;
+    width: 90px;
+    height: 110px;
+  }
+}
+
+/* Tablets */
+@media (min-width: 601px) and (max-width: 1024px) {
+  body {
+    background: red !important;
+  }
+  .palette {
+    width: 85%;
+    max-width: 400px;
+    border-radius: 20px;
+    padding: 16px;
+    min-height: 65%;
+    max-height: 90dvh;
+  }
+  #search-btn {
+    /* padding: 6px 12px;
+    font-size: 13px;
+    min-width: unset; */
+    display: none;
+  }
+  h1 {
+    white-space: nowrap;
+    font-size: 5vw;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  #search-container,
+  #filters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #search-wrap,
+  #search-btn {
+    width: 100%;
+    flex: none; /* override flex */
+  }
+
+  #search-wrap input,
+  #search-btn {
+    box-sizing: border-box;
+  }
+
+  #search-btn,
+  #cityFilter,
+  #locationFilter,
+  #gradeFilter {
+    width: 100%;
+  }
+
+  #close-btn {
+    position: absolute;
+    top: 16px;
+    right: 10px;
+  }
+  /* not needed for tablet */
+  #assistant-bubble {
+    display: none;
+    /* right: 90px; 
+    bottom: 36px; 
+    font-size: clamp(11px, 2.5vw, 14px);
+    white-space: nowrap;  */
+  }
+
+  #results-container {
+    margin-top: 0px;
+    max-height: 60dvh;
+  }
+}
+
+#mobile-suggestions-overlay {
+  position: fixed;
+  inset: 0; /* top:0; bottom:0; left:0; right:0 */
+  background-color: #fff;
+  z-index: 20000; /* above everything else */
+  display: flex;
+  flex-direction: column;
+}
+
+#mobile-suggestions-header {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #ccc;
+}
+
+#mobile-command-input {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #782e3a;
+  border-radius: 8px;
+}
+
+#mobile-close-suggestions {
+  margin-left: 8px;
+  padding: 8px 12px;
+  font-size: 16px;
+  background: #782e3a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#mobile-suggestions-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+#mobile-suggestions-overlay.hidden {
+  display: none !important;
+}

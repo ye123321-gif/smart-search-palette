@@ -1,0 +1,23 @@
+{
+  "name": "smart-command-palette",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "download:model": "tsx scripts/download-model.ts",
+    "build:embeddings": "tsx scripts/build-item-embeddings.ts"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "tsx": "^4.21.0"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.1.0",
+    "fuse.js": "^7.1.0",
+    "latest": "^0.2.0"
+  }
+}
